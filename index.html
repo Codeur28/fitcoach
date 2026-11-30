@@ -268,6 +268,20 @@ svg.fig path.prop{fill:none}
 .z1 .zn{background:#9aa3b2}.z2 .zn{background:#5cc8ff}.z3 .zn{background:#3ee0a8}.z4 .zn{background:#ffd166}.z5 .zn{background:#ff6b6b}
 .zt2{flex:1;min-width:0}.zt2 b{display:block;font-size:13px}.zt2 span{font-size:11.5px;color:var(--mut);line-height:1.25;display:block}
 .zb{font-weight:700;font-size:14px;white-space:nowrap}.zb small{font-size:10px;color:var(--mut);font-weight:500}
+.psub{margin-bottom:14px}.psub button{font-size:13.5px;padding:8px 14px}
+.abs-hero{background:linear-gradient(135deg,rgba(255,138,61,.2),transparent 60%),linear-gradient(180deg,rgba(32,37,50,.9),rgba(22,25,34,.92))}
+.absmap{display:flex;gap:12px;align-items:center}
+.absvg{width:46%;max-width:200px;flex:none}.absvg .amz{cursor:pointer;transition:opacity .2s}.absvg .amz.on{filter:drop-shadow(0 0 6px rgba(255,255,255,.25))}
+.alegend{display:flex;flex-direction:column;gap:7px;flex:1;min-width:0}
+.aleg{display:flex;align-items:center;gap:8px;text-align:left;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:9px 10px;font-size:13px;font-weight:600;color:var(--mut);cursor:pointer}
+.aleg i{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
+.aleg.on{border-color:var(--c);color:var(--txt);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 24%,var(--card2)),var(--card2))}
+.abfull{border-left:4px solid var(--c-orange)}
+.absgo{background:linear-gradient(135deg,#ff8a3d,#ffd166)!important;color:#1a0e05!important;box-shadow:0 6px 18px rgba(255,138,61,.3)!important}
+.adots{display:inline-flex;gap:4px;align-items:center;flex-wrap:wrap}.adot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+.absall{margin-top:12px}.absall summary{cursor:pointer;color:var(--mut);font-weight:600}
+.absbars{display:flex;flex-direction:column;gap:5px;margin:0 0 12px}.absbars div{display:grid;grid-template-columns:120px 1fr;align-items:center;gap:8px;font-size:12px;color:var(--mut)}
+.absbars i{display:block;height:8px;border-radius:9px}
 </style>
 </head>
 <body>
@@ -423,6 +437,7 @@ const PROPS={
   rail:'<rect class="prop" x="30" y="168" width="176" height="6" rx="3"/><circle cx="214" cy="146" r="22" class="prop"/><rect class="prop" x="156" y="148" width="7" height="22" rx="2"/>',
   bike:'<path class="prop" d="M102 110L112 158L164 86M86 108H114M112 158L162 160M156 82H176" fill="none" stroke-width="5" stroke-linecap="round"/><circle cx="162" cy="156" r="20" fill="none" class="prop" stroke-width="5"/>',
   treadmill:'<rect class="prop" x="44" y="176" width="170" height="9" rx="4"/><path class="prop" d="M206 178L218 92M214 92H190" fill="none" stroke-width="5"/>',
+  mat:'<rect x="62" y="56" width="116" height="164" rx="14" fill="#262c3a" stroke="#3a4152" stroke-width="2"/><path d="M62 92H178M62 184H178" stroke="#313848" stroke-width="2"/>',
   chairL:'<rect class="prop" x="40" y="128" width="58" height="7" rx="2"/><path class="prop" d="M46 135V185M92 135V185M44 128V82" fill="none" stroke-width="5"/>'
 };
 const TOOLS={
@@ -778,6 +793,55 @@ tapis:{nom:'Course sur tapis',cat:'Cardio',lvl:1,gym:1,type:'time',eq:'tapis',pr
   consignes:["Démarre en marchant, puis augmente la vitesse progressivement","Reste au centre du tapis, regard droit devant","Petites foulées sous le centre du corps","Fractionné : alterne 1 min rapide et 1 min lente"],
   erreurs:["Se tenir aux poignées en courant","Courir trop près de l'avant du tapis"],resp:"Respiration régulière, en rythme avec la foulée",
   dur:300,frames:[{hip:[120,104],sh:[126,54],hands:[[106,98],[150,76]],feet:[[150,170],[96,172]]},{hip:[120,104],sh:[126,54],hands:[[150,76],[106,98]],feet:[[96,172],[150,170]]}]},
+/* ===== Abdos : grand droit, obliques, transverse ===== */
+crunch_inverse:{nom:'Crunch inversé',cat:'Abdos & gainage',lvl:1,type:'reps',muscles:'Grand droit (partie basse), transverse',hl:['core','legs'],eb:[-1,-1],abs:{gd:3,tr:1},harder:'releves',
+  consignes:["Allongé sur le dos, bras le long du corps, genoux pliés à 90° au-dessus des hanches","Enroule le bassin pour ramener les genoux vers la poitrine","Décolle légèrement les fesses du sol, sans prendre d'élan","Redescends lentement jusqu'à la position de départ"],
+  erreurs:["Balancer les jambes","Bas du dos qui se creuse en redescendant"],resp:"Expire en enroulant le bassin",
+  dur:900,hold:200,frames:[{hip:[110,172],sh:[60,170],head:[42,169],hands:[[112,178],[108,178]],kn:[[116,136],[112,136]],feet:[[152,136],[148,136]]},{hip:[104,160],sh:[60,170],head:[42,169],hands:[[112,178],[108,178]],kn:[[92,128],[88,128]],feet:[[126,116],[122,116]]}]},
+v_ups:{nom:'V-ups',cat:'Abdos & gainage',lvl:3,type:'reps',muscles:'Grand droit (en entier), transverse',hl:['core','legs'],eb:[-1,-1],abs:{gd:3,tr:2},easier:'crunch_inverse',
+  consignes:["Allongé sur le dos, bras tendus derrière la tête, jambes tendues","Monte en même temps le buste et les jambes tendues","Touche tes pieds (ou tes tibias) en haut : ton corps forme un V","Redescends lentement sans reposer complètement la tête ni les pieds"],
+  erreurs:["Plier les genoux par fatigue sans le vouloir","Se laisser retomber lourdement"],resp:"Expire en montant",
+  dur:500,frames:[
+    {hip:[110,172],sh:[60,172],head:[42,170],hands:[[6,168],[10,168]],feet:[[186,170],[182,170]],h:200},
+    {hip:[110,172],sh:[66,150],head:[52,140],hands:[[70,94],[66,96]],feet:[[178,140],[174,140]],h:0},
+    {hip:[110,172],sh:[80,130],hands:[[132,106],[128,108]],feet:[[150,108],[146,108]],h:250},
+    {hip:[110,172],sh:[66,150],head:[52,140],hands:[[70,94],[66,96]],feet:[[178,140],[174,140]],h:0}]},
+crunch_bicyclette:{nom:'Crunch bicyclette',cat:'Abdos & gainage',lvl:2,type:'reps',muscles:'Obliques externes et internes, grand droit',hl:['core','legs'],abs:{oe:3,oi:2,gd:2},easier:'toucher_talons',harder:'russian_twist',
+  consignes:["Sur le dos, mains près des tempes, épaules décollées du sol","Ramène un genou vers la poitrine pendant que l'autre jambe se tend","Tourne le buste pour amener le coude opposé vers ce genou","Alterne lentement les côtés : c'est la rotation qui travaille, pas la vitesse"],
+  erreurs:["Tirer sur la nuque avec les mains","Aller trop vite (on perd la rotation)"],resp:"Expire à chaque rotation",
+  dur:480,hold:120,frames:[{hip:[110,172],sh:[80,154],head:[68,142],hands:[[62,136],[66,138]],kn:[[124,138],null],feet:[[156,146],[184,160]]},{hip:[110,172],sh:[76,158],head:[64,146],hands:[[58,140],[62,142]],kn:[null,[124,138]],feet:[[184,160],[156,146]]}]},
+russian_twist:{nom:'Russian twist',cat:'Abdos & gainage',lvl:2,type:'reps',view:'front',eb:[1,-1],muscles:'Obliques internes et externes',hl:['core'],abs:{oi:3,oe:2,gd:1},easier:'toucher_talons',
+  consignes:["Assis, buste incliné en arrière à 45°, dos droit","Pieds décollés du sol (ou posés pour simplifier)","Tourne le buste et amène les mains d'un côté puis de l'autre","Les épaules tournent avec les mains : ne bouge pas que les bras","Plus dur : tiens une bouteille d'eau ou un livre"],
+  erreurs:["Dos rond","Bouger seulement les bras"],resp:"Expire à chaque rotation",
+  dur:650,hold:120,frames:[{hip:[120,174],sh:[126,130],head:[128,114],hands:[[166,164],[160,166]],kn:[[146,152],[94,152]],feet:[[138,170],[102,170]]},{hip:[120,174],sh:[114,130],head:[112,114],hands:[[80,164],[74,166]],kn:[[146,152],[94,152]],feet:[[138,170],[102,170]]}]},
+toucher_talons:{nom:'Toucher de talons',cat:'Abdos & gainage',lvl:1,type:'reps',view:'front',noGround:1,prop:'mat',vb:'0 46 240 176',eb:[1,-1],muscles:'Obliques externes et internes',hl:['core'],abs:{oe:3,oi:2},harder:'crunch_bicyclette',
+  consignes:["Vu de dessus : allongé sur le dos, genoux pliés, pieds au sol","Décolle légèrement les épaules du sol","Penche le buste sur le côté pour toucher ton talon droit, puis le gauche","Garde les épaules décollées pendant toute la série"],
+  erreurs:["Reposer la tête entre chaque répétition","Tirer avec le cou"],resp:"Expire à chaque touche",
+  dur:450,hold:120,frames:[{hip:[120,150],sh:[128,100],head:[130,84],hands:[[152,150],[100,138]],kn:[[146,176],[94,176]],feet:[[138,206],[102,206]]},{hip:[120,150],sh:[112,100],head:[110,84],hands:[[140,138],[88,150]],kn:[[146,176],[94,176]],feet:[[138,206],[102,206]]}]},
+planche_laterale:{nom:'Planche latérale',cat:'Abdos & gainage',lvl:1,type:'time',uni:1,view:'front',muscles:'Obliques internes et externes, transverse',hl:['core'],abs:{oi:3,oe:2,tr:2},harder:'hip_dips',
+  consignes:["Sur le côté, coude sous l'épaule, jambes tendues et empilées","Monte le bassin pour aligner chevilles, hanches et épaules","Tends l'autre bras vers le plafond (ou main sur la hanche)","Tiens, puis change de côté à mi-temps","Plus facile : genoux au sol"],
+  erreurs:["Bassin qui tombe","Coude trop loin de l'épaule"],resp:"Respiration calme",
+  dur:1600,frames:[{hip:[112,158],sh:[162,146],hands:[[190,176],[166,90]],el:[[162,176],null],feet:[[40,176],[44,174]]},{hip:[112,156],sh:[162,145],hands:[[190,176],[166,89]],el:[[162,176],null],feet:[[40,176],[44,174]]}]},
+hip_dips:{nom:'Planche latérale + hip dips',cat:'Abdos & gainage',lvl:2,type:'reps',uni:1,view:'front',muscles:'Obliques internes et externes',hl:['core'],abs:{oi:3,oe:3,tr:1},easier:'planche_laterale',
+  consignes:["En planche latérale sur l'avant-bras, corps aligné","Descends le bassin jusqu'à frôler le sol","Remonte le plus haut possible en serrant le côté de la taille","Fais toutes les répétitions, puis change de côté"],
+  erreurs:["Tourner le buste vers le sol","Aller trop vite"],resp:"Expire en montant le bassin",
+  dur:800,hold:150,frames:[{hip:[112,156],sh:[162,146],hands:[[190,176],[166,90]],el:[[162,176],null],feet:[[40,176],[44,174]]},{hip:[114,172],sh:[162,148],hands:[[190,176],[166,92]],el:[[162,176],null],feet:[[40,176],[44,174]]}]},
+flexion_laterale:{nom:'Flexion latérale debout',cat:'Abdos & gainage',lvl:1,type:'reps',uni:1,view:'front',eb:[-1,-1],kb:[-1,1],muscles:'Obliques externes et internes',hl:['core'],abs:{oe:2,oi:2},harder:'planche_laterale',
+  consignes:["Debout, pieds largeur de hanches, un bras le long du corps, l'autre au-dessus de la tête","Penche-toi sur le côté en faisant glisser la main le long de la cuisse","Ne te penche ni en avant ni en arrière","Remonte en contractant le côté de la taille, puis change de côté","Plus dur : tiens une bouteille d'eau dans la main basse"],
+  erreurs:["Pencher le buste vers l'avant","Bouger le bassin"],resp:"Expire en remontant",
+  dur:900,hold:150,frames:[{hip:[120,104],sh:[120,52],head:[120,36],hands:[[132,108],[114,-4]],feet:[[132,180],[108,180]]},{hip:[118,104],sh:[136,58],hands:[[146,112],[150,8]],feet:[[132,180],[108,180]]}]},
+vacuum:{nom:'Vacuum abdominal',cat:'Abdos & gainage',lvl:1,type:'time',muscles:'Transverse (muscle profond)',hl:['core'],abs:{tr:3},harder:'dead_bug',
+  consignes:["Debout, mains sur le ventre (ou à quatre pattes)","Expire tout l'air de tes poumons","Rentre le nombril vers la colonne le plus fort possible, comme pour fermer un pantalon trop serré","Tiens en respirant à petits coups, puis relâche"],
+  erreurs:["Bloquer complètement la respiration trop longtemps","Rentrer le ventre en levant les épaules"],resp:"Petites respirations hautes pendant le maintien",
+  dur:2200,frames:[{...STAND,hands:[[136,96],[132,98]]},{hip:[119,104],sh:[119,53],hands:[[134,95],[130,97]],feet:[[125,180],[116,180]]}]},
+dead_bug:{nom:'Dead bug',cat:'Abdos & gainage',lvl:1,type:'reps',muscles:'Transverse, grand droit',hl:['core'],abs:{tr:3,gd:1},harder:'hollow',
+  consignes:["Sur le dos, bras tendus vers le plafond, genoux pliés à 90° au-dessus des hanches","Plaque le bas du dos au sol et rentre le nombril","Tends en même temps un bras derrière toi et la jambe opposée","Reviens au centre et alterne, lentement"],
+  erreurs:["Bas du dos qui se décolle (descends moins bas)","Bouger le bras et la jambe du même côté"],resp:"Expire en tendant",
+  dur:900,hold:200,frames:[{hip:[110,172],sh:[60,170],head:[42,169],hands:[[6,162],[64,114]],kn:[null,[116,136]],feet:[[184,164],[152,136]]},{hip:[110,172],sh:[60,170],head:[42,169],hands:[[64,114],[6,162]],kn:[[116,136],null],feet:[[152,136],[184,164]]}]},
+planche_touches:{nom:'Planche + touchers d’épaule',cat:'Abdos & gainage',lvl:2,type:'reps',muscles:'Transverse, obliques (anti-rotation), épaules',hl:['core','arms'],abs:{tr:3,oe:2,oi:2},easier:'planche',
+  consignes:["En planche bras tendus, pieds un peu écartés","Lève une main pour toucher l'épaule opposée","Le bassin ne doit pas bouger ni tourner : c'est tout l'exercice","Repose la main et alterne"],
+  erreurs:["Bassin qui se balance","Pieds trop serrés (plus instable)"],resp:"Respiration régulière",
+  dur:350,frames:[{hip:[108,146],sh:[154,122],hands:[[160,180],[156,180]],feet:[[40,180],[44,180]],h:100},{hip:[108,146],sh:[154,122],hands:[[150,128],[156,180]],feet:[[40,180],[44,180]],h:250},{hip:[108,146],sh:[154,122],hands:[[160,180],[156,180]],feet:[[40,180],[44,180]],h:100},{hip:[108,146],sh:[154,122],hands:[[160,180],[150,128]],feet:[[40,180],[44,180]],h:250}]},
 /* ===== Calisthenics maison ===== */
 tirage_porte:{nom:'Tirage à la serviette (porte)',cat:'Haut du corps',lvl:1,cali:1,home:1,type:'reps',matos:'Porte + serviette',prop:'door',tool:'band',muscles:'Dos, biceps, arrière d’épaule',hl:['arms'],harder:'rangee_table',
   consignes:["Passe une serviette solide autour des deux poignées d'une porte bien fermée (ou d'un poteau)","Pieds près de la porte, tiens les deux bouts de la serviette, bras tendus","Penche-toi en arrière, corps droit et gainé","Tire ta poitrine vers la porte en serrant les omoplates, puis redescends lentement","Plus tu recules les pieds, plus c'est dur"],
@@ -834,7 +898,7 @@ for(const k in EX){const e=EX[k];e.id=k;e.eb=e.eb||[1,1];e.kb=e.kb||[-1,-1];if(e
 const LOW={squat_saute:'squat',fentes_sautees:'fente',burpees:'mountain',jumping_jacks:'montees_genoux',corde:'montees_genoux',tapis:'velo'};
 const LVL=['','Débutant','Intermédiaire','Avancé'];
 const CATCOL={'Jambes':'#a78bfa','Haut du corps':'#ff8a3d','Abdos & gainage':'#5cc8ff','Cardio':'#ff6bb5','Boxe':'#ff5d5d'};
-const SESSCOL={A:'#b6f23a',B:'#5cc8ff',H:'#ff8a3d',J:'#a78bfa',C:'#ff6bb5',G:'#ffd166',K:'#3ee0a8',X:'#ff5d5d',T:'#ffd166'};
+const SESSCOL={A:'#b6f23a',B:'#5cc8ff',H:'#ff8a3d',J:'#a78bfa',C:'#ff6bb5',G:'#ffd166',K:'#3ee0a8',X:'#ff5d5d',T:'#ffd166',Q:'#ff8a3d'};
 const STRETCH=[
   {n:'Quadriceps',t:"Debout, attrape ton pied derrière toi, genoux serrés. 15 s par jambe."},
   {n:'Ischio-jambiers',t:"Jambe tendue sur un support bas, penche le buste dos droit. 15 s par jambe."},
@@ -1164,7 +1228,7 @@ function openEx(id){
     <span class="pill l${e.lvl}">${LVL[e.lvl]}</span><span class="pill">${e.cat}</span><span class="pill">Matériel : ${e.matos}</span>${e.impact?'<span class="pill">Avec sauts</span>':''}</div><button class="x" id="mClose" aria-label="Fermer">✕</button></div>
     <div class="bigfig" id="mFig"></div>
     <div class="ctrls"><button class="btn sm" id="mPlay">⏸ Pause</button><button class="btn sm" id="mSlow">🐢 Ralenti</button></div>
-    <p class="small" style="margin:0 0 8px"><b>Muscles :</b> <span class="mut">${e.muscles}</span></p>
+    <p class="small" style="margin:0 0 8px"><b>Muscles :</b> <span class="mut">${e.muscles}</span></p>${e.abs?absBars(e):''}
     <h3>Exécution</h3><ol class="small" style="padding-left:20px;margin:6px 0 12px">${e.consignes.map(c=>`<li>${c}</li>`).join('')}</ol>
     <h3>Erreurs à éviter</h3><ul class="small">${e.erreurs.map(c=>`<li>${c}</li>`).join('')}</ul>
     <p class="small"><b>Respiration :</b> <span class="mut">${e.resp}</span></p>
@@ -1238,7 +1302,7 @@ function beep(f=880,ms=140,v=.25){
 const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 function buildSteps(s){
   if(s.kind==='box')return buildBox(s);
-  if(s.kind==='c20')return s.steps;
+  if(s.kind==='c20'||s.kind==='abs')return s.steps;
   const st=[],low=profile&&bilan(profile).low;
   const W=[{id:low?'montees_genoux':'jumping_jacks',secs:45},{id:'squat',reps:[10,10]},{id:'montees_genoux',secs:30},{id:'pont',reps:[10,10]},{id:'planche',secs:20}];
   W.forEach((w,i)=>{st.push({k:'work',ph:'Échauffement',id:w.id,secs:w.secs,reps:w.reps,set:i+1,of:W.length,lbl:'Exercice'});st.push({k:'rest',secs:10})});
@@ -1795,9 +1859,99 @@ function renderC20(){
     <li>Pendant l'effort, fais un maximum de répétitions propres : la qualité avant la vitesse.</li>
     <li>Trop facile ? Passe au niveau supérieur. Trop dur ? Ajoute du repos avec le bouton « +15 s ».</li></ul></div>`;
 }
+/* ---------- Séance abdos : les 4 muscles ---------- */
+const ABM={
+  gd:{n:'Grand droit',c:'#ff8a3d',ic:'🍫',r:"Le muscle des « tablettes de chocolat », à l'avant du ventre. Il enroule le buste vers le bassin.",
+    how:"Par l'enroulement : le crunch insiste sur la partie haute, le crunch inversé et les relevés de jambes sur la partie basse. C'est le même muscle, on insiste juste sur un bout."},
+  oe:{n:'Obliques externes',c:'#5cc8ff',ic:'↗️',r:"Sur les côtés, en surface, fibres en diagonale vers l'avant (comme des mains dans les poches). Ils tournent le buste vers le côté opposé et l'inclinent.",
+    how:"Par les rotations et les diagonales : crunch bicyclette, toucher de talons, Russian twist."},
+  oi:{n:'Obliques internes',c:'#a78bfa',ic:'↖️',r:"Sous les obliques externes, fibres croisées. Ils tournent le buste du même côté, l'inclinent et stabilisent la taille.",
+    how:"Par les inclinaisons et le gainage sur le côté : planche latérale, hip dips, flexions latérales."},
+  tr:{n:'Transverse',c:'#3ee0a8',ic:'🎗️',r:"Le plus profond, horizontal comme une ceinture. Il rentre le ventre, protège le bas du dos et stabilise tout le tronc.",
+    how:"Par le gainage et le contrôle : vacuum (rentrer le nombril), planche, dead bug. Rentre le nombril sur tous les exercices d'abdos."}
+};
+const ABORDER=['gd','oe','oi','tr'];
+Object.assign(EX.crunch,{abs:{gd:3}});Object.assign(EX.releves,{abs:{gd:3,tr:1}});Object.assign(EX.hollow,{abs:{tr:3,gd:2}});
+Object.assign(EX.planche,{abs:{tr:3,gd:2}});Object.assign(EX.mountain,{abs:{gd:2,tr:2,oe:1}});
+const ABS_FULL={1:['dead_bug','crunch','crunch_inverse','toucher_talons','planche_laterale','planche'],
+  2:['dead_bug','releves','crunch_bicyclette','russian_twist','hip_dips','planche_touches'],
+  3:['hollow','v_ups','crunch_bicyclette','russian_twist','hip_dips','planche_touches']};
+const ABS_FOCUS={
+  gd:{1:['crunch','crunch_inverse','dead_bug','planche'],2:['crunch','releves','crunch_inverse','mountain'],3:['v_ups','releves','hollow','crunch_inverse']},
+  oe:{1:['toucher_talons','flexion_laterale','planche_laterale','mountain'],2:['crunch_bicyclette','russian_twist','toucher_talons','planche_touches'],3:['crunch_bicyclette','russian_twist','hip_dips','planche_touches']},
+  oi:{1:['planche_laterale','flexion_laterale','toucher_talons','crunch_bicyclette'],2:['hip_dips','russian_twist','planche_laterale','flexion_laterale'],3:['hip_dips','russian_twist','planche_laterale','planche_touches']},
+  tr:{1:['vacuum','dead_bug','planche','planche_laterale'],2:['vacuum','dead_bug','planche_touches','planche'],3:['vacuum','hollow','planche_touches','dead_bug']}};
+const ABT=[0,{w:30,r:20},{w:40,r:15},{w:45,r:10}];
+const ABS_STRETCH=[{n:'Cobra',t:"Allongé sur le ventre, mains sous les épaules : pousse pour relever le buste, bassin au sol. Respire lentement, ça étire tout l'avant du ventre."},
+  {n:'Posture de l’enfant',t:"À genoux, fesses sur les talons, bras tendus devant, front au sol. Relâche le bas du dos."},
+  {n:'Torsion allongée',t:"Sur le dos, genoux pliés : laisse tomber les genoux d'un côté, regard de l'autre. 15 s par côté, pour les obliques."}];
+const absLvl=()=>PR.absL||(profile?+profile.niveau:1);
+function absPlan(ids,lvl,rounds){
+  const low=profile&&bilan(profile).low,t=ABT[lvl],used=new Set();
+  const ex=ids.map(id=>{let x=low&&LOW[id]?LOW[id]:id;if(used.has(x))x=['dead_bug','planche','crunch','pont'].find(i=>!used.has(i));used.add(x);return x});
+  const warm=[['montees_genoux',40],['pont',35],['superman',30]];
+  const secs=8+warm.reduce((s,w)=>s+w[1]+10,0)+rounds*ex.length*(t.w+t.r)-t.r+ABS_STRETCH.length*30;
+  return{ex,t,rounds,warm,mins:Math.round(secs/60)};
+}
+function absSession(ids,lvl,rounds,title){
+  const P=absPlan(ids,lvl,rounds),st=[{k:'rest',secs:8,first:1}];
+  P.warm.forEach(([id,s],i)=>st.push({k:'work',ph:'Échauffement',id,secs:s,set:i+1,of:P.warm.length,lbl:'Exercice'},{k:'rest',secs:10}));
+  for(let r=1;r<=P.rounds;r++)P.ex.forEach((id,i)=>{
+    const e=EX[id];
+    st.push({k:'work',ph:`Tour ${r} / ${P.rounds}`,id,secs:P.t.w,set:i+1,of:P.ex.length,lbl:'Exercice',
+      cue:e.uni?'Change de côté à mi-temps · nombril rentré':e.type==='time'?e.consignes[0]:'Un maximum de répétitions propres, nombril rentré'});
+    if(!(r===P.rounds&&i===P.ex.length-1))st.push({k:'rest',secs:P.t.r});
+  });
+  ABS_STRETCH.forEach((x,i)=>st.push({k:'stretch',n:x.n,t:x.t,secs:30,set:i+1,of:ABS_STRETCH.length}));
+  for(let i=0;i<st.length;i++)if(st[i].k==='rest')st[i].next=st.slice(i+1).find(x=>x.k!=='rest');
+  return{code:'Q',kind:'abs',steps:st,items:[],mode:'abs',tag:'abs',name:'Abdos · '+title,hist:'Abdos · '+title};
+}
+const absDots=e=>ABORDER.filter(m=>((e.abs||{})[m]||0)>=2).map(m=>`<i class="adot" style="background:${ABM[m].c}" title="${ABM[m].n}"></i>`).join('');
+function absBars(e){
+  return`<div class="absbars">${ABORDER.filter(m=>(e.abs||{})[m]).map(m=>`<div><span>${ABM[m].n}</span><i style="width:${e.abs[m]/3*100}%;background:${ABM[m].c}"></i></div>`).join('')}</div>`;
+}
+function absSVG(sel){
+  const o=m=>`data-am="${m}" style="fill:${ABM[m].c};opacity:${m===sel?.92:.28}" class="amz${m===sel?' on':''}"`;
+  return`<svg viewBox="0 0 200 230" class="absvg" role="img" aria-label="Schéma des muscles abdominaux">
+    <path d="M60 20 Q100 8 140 20 L156 60 Q150 120 158 170 Q130 214 100 218 Q70 214 42 170 Q50 120 44 60 Z" fill="#1f2430" stroke="#3a4150" stroke-width="2"/>
+    <path ${o('tr')} d="M48 112 Q100 98 152 112 L156 170 Q100 200 44 170 Z" stroke="#fff" stroke-opacity=".5" stroke-dasharray="5 4" stroke-width="1.5"/>
+    <path ${o('oi')} d="M50 118 L78 128 L80 198 Q60 190 46 168 Z"/><path ${o('oi')} d="M150 118 L122 128 L120 198 Q140 190 154 168 Z"/>
+    <path ${o('oe')} d="M46 60 L80 82 L78 128 L50 118 Q47 90 46 60 Z"/><path ${o('oe')} d="M154 60 L120 82 L122 128 L150 118 Q153 90 154 60 Z"/>
+    <path ${o('gd')} d="M82 38 L118 38 L118 200 Q100 210 82 200 Z"/>
+    <path d="M100 40V204M83 72H117M83 104H117M83 136H117M83 168H117" stroke="#10131a" stroke-opacity=".55" stroke-width="2.5" fill="none" pointer-events="none"/>
+  </svg>`;
+}
+function renderAbs(){
+  const m=PR.absM||'gd',M=ABM[m],lvl=absLvl(),fullR=lvl===1?2:3;
+  const PF=absPlan(ABS_FULL[lvl],lvl,fullR),PC=absPlan(ABS_FOCUS[m][lvl],lvl,3);
+  const all=Object.values(EX).filter(e=>((e.abs||{})[m]||0)>=2).sort((a,b)=>a.lvl-b.lvl||(b.abs[m]-a.abs[m]));
+  const row=id=>exRow(EX[id],`<span class="adots">${absDots(EX[id])}</span>`);
+  return`<div class="card abs-hero"><h2>🧱 Abdos : les 4 muscles</h2>
+    <p class="small mut" style="margin:0 0 10px">La sangle abdominale, ce sont 4 muscles différents qui ne travaillent pas de la même façon. Touche un muscle pour voir son rôle et ses exercices.</p>
+    <div class="absmap">${absSVG(m)}<div class="alegend">${ABORDER.map(k=>`<button class="aleg${k===m?' on':''}" data-am="${k}" style="--c:${ABM[k].c}"><i></i>${ABM[k].n}</button>`).join('')}</div></div></div>
+  <div class="seg" style="margin-bottom:12px">${[1,2,3].map(l=>`<button class="${lvl===l?'on':''}" data-abl="${l}">${LVL[l]}</button>`).join('')}</div>
+  <div class="card abfull"><span class="small" style="color:var(--c-orange);font-weight:700;letter-spacing:.4px">SÉANCE COMPLÈTE · LES 4 MUSCLES</span>
+    <h2 style="margin:4px 0 2px">🔥 Abdos complets</h2>
+    <span class="mut small">${fullR} tours · ${PF.t.w} s d'effort / ${PF.t.r} s de repos · ≈ ${PF.mins} min</span>
+    <p class="small mut" style="margin:6px 0 2px">Ordre conseillé : activation du transverse → grand droit → obliques → gainage final.</p>
+    ${PF.ex.map(row).join('')}
+    <button class="btn pri full absgo" id="absFull" style="margin-top:12px">▶ Démarrer · ${PF.mins} min</button></div>
+  <div class="card" style="border-left:4px solid ${M.c}"><h2 style="color:${M.c}">${M.ic} ${M.n}</h2>
+    <p class="small" style="margin:0 0 6px">${M.r}</p><p class="small mut" style="margin:0 0 10px"><b style="color:var(--txt)">Comment le travailler :</b> ${M.how}</p>
+    <div class="small" style="font-weight:700;margin-bottom:2px">Séance ciblée · 3 tours · ≈ ${PC.mins} min</div>
+    ${PC.ex.map(row).join('')}
+    <button class="btn full" id="absFocus" style="margin-top:12px;border-color:${M.c};color:${M.c}">▶ Séance ciblée ${M.n.toLowerCase()} · ${PC.mins} min</button>
+    <details class="absall"><summary class="small">Tous les exercices qui travaillent ce muscle (${all.length})</summary>${all.map(e=>row(e.id)).join('')}</details></div>
+  <div class="card"><h2>Bon à savoir</h2><ul class="small" style="padding-left:18px;margin:0">
+    <li>2 à 4 séances d'abdos par semaine suffisent : ils récupèrent comme les autres muscles.</li>
+    <li>Des abdos visibles dépendent surtout du taux de graisse : c'est le déficit calorique qui les révèle (voir ton bilan dans le Profil).</li>
+    <li>Rentre le nombril et garde le bas du dos plaqué au sol. Si tu sens le bas du dos tirer, prends une version plus facile.</li>
+    <li>Expire pendant l'effort, ne bloque jamais ta respiration.</li>
+    <li>Pastilles de couleur : <span class="adots">${ABORDER.map(k=>`<i class="adot" style="background:${ABM[k].c}"></i> ${ABM[k].n}`).join(' · ')}</span></li></ul></div>`;
+}
 function renderPrat(){
   const t=$('#t-prat');
-  let h=`<div class="seg seg4" style="margin-bottom:14px">${[['mat','🧰 Matériel'],['cali','🤸 Calisthenics'],['c20','⏱️ 20 min'],['box','🥊 Boxe']].map(([k,l])=>`<button class="${PR.sub===k?'on':''}" data-psub="${k}">${l}</button>`).join('')}</div>`;
+  let h=`<div class="chips psub">${[['mat','🧰 Matériel'],['cali','🤸 Calisthenics'],['c20','⏱️ 20 min'],['abs','🧱 Abdos'],['box','🥊 Boxe']].map(([k,l])=>`<button class="${PR.sub===k?'on':''}" data-psub="${k}">${l}</button>`).join('')}</div>`;
   if(PR.sub==='mat'){
     const s=new Set(EQS.list),tile=k=>`<button class="eqt${s.has(k)?' on':''}" data-eq="${k}"><span>${EQ[k].ic}</span>${EQ[k].n}</button>`,allGym=GYM_EQ.every(k=>s.has(k));
     h+=`<div class="card"><h2>🧰 Mon matériel</h2><p class="small mut" style="margin:0 0 12px">Coche ce que tu as, chez toi ou à la salle : ton programme intègre automatiquement les exercices adaptés.</p>
@@ -1821,6 +1975,8 @@ function renderPrat(){
       h+=`<div class="card"><h2>${F.ic} ${F.n}</h2><p class="small mut" style="margin:-4px 0 4px">Progression : ${F.ids.filter(i=>!PR.home||atHome(i)).map(i=>EX[i].nom).join(' → ')}</p>
       ${ids.map(id=>exRow(EX[id],`<label class="pick"><input type="checkbox" data-cs="${id}" ${sel.has(id)?'checked':''} aria-label="Ajouter ${EX[id].nom}"></label>`,!avail(id,have))).join('')}</div>`});
     if(sel.size)h+=`<div class="selbar"><span><b>${sel.size}</b> exercice${sel.size>1?'s':''} choisi${sel.size>1?'s':''}</span><button class="btn sm" id="csClr">Vider</button><button class="btn pri sm" id="csGo">▶ Démarrer</button></div>`;
+  }else if(PR.sub==='abs'){
+    h+=renderAbs();
   }else if(PR.sub==='c20'){
     h+=renderC20();
   }else{
@@ -1838,6 +1994,7 @@ function renderPrat(){
   }
   t.innerHTML=h;
   t.querySelectorAll('[data-fig]').forEach((el,i)=>el.appendChild(mkFigure(el.dataset.fig,{t:i*173}).svg));
+  const ps=t.querySelector('.psub'),po=ps&&ps.querySelector('.on');if(po)ps.scrollLeft=po.offsetLeft-ps.offsetWidth/2+po.offsetWidth/2;
   t.querySelectorAll('[data-ex]').forEach(el=>el.onclick=e=>{if(e.target.closest('.pick'))return;openEx(el.dataset.ex)});
   t.querySelectorAll('[data-psub]').forEach(b=>b.onclick=()=>{PR.sub=b.dataset.psub;savePR();renderPrat();scrollTo(0,0)});
   t.querySelectorAll('[data-eq]').forEach(b=>b.onclick=()=>{const k=b.dataset.eq,s=new Set(EQS.list);s.has(k)?s.delete(k):s.add(k);EQS.list=[...s];saveEQS();
@@ -1858,6 +2015,10 @@ function renderPrat(){
   t.querySelectorAll('[data-c20l]').forEach(b=>b.onclick=()=>{C20.lvl=+b.dataset.c20l;saveC20();renderPrat()});
   t.querySelectorAll('[data-c20d]').forEach(b=>b.onclick=()=>{C20.view=+b.dataset.c20d;saveC20();renderPrat()});
   on('c20go','onclick',()=>startRun(c20Session(C20.view||C20.day,c20Lvl())));
+  t.querySelectorAll('[data-am]').forEach(b=>b.onclick=()=>{PR.absM=b.getAttribute('data-am');savePR();const y=scrollY;renderPrat();scrollTo(0,y)});
+  t.querySelectorAll('[data-abl]').forEach(b=>b.onclick=()=>{PR.absL=+b.dataset.abl;savePR();const y=scrollY;renderPrat();scrollTo(0,y)});
+  on('absFull','onclick',()=>{const l=absLvl();startRun(absSession(ABS_FULL[l],l,l===1?2:3,'Séance complète (4 muscles)'))});
+  on('absFocus','onclick',()=>{const l=absLvl(),m=PR.absM||'gd';startRun(absSession(ABS_FOCUS[m][l],l,3,'Ciblée '+ABM[m].n.toLowerCase()))});
 }
 
 /* ============================================================
